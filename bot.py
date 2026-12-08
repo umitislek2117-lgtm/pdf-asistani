@@ -55,12 +55,11 @@ async def pdf_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
         logging.exception("PDF işleme hatası")
         await update.message.reply_text("PDF işlenirken bir hata oluştu.")
 
-async def main():
+def main():
     app = ApplicationBuilder().token(TOKEN).build()
     app.add_handler(CommandHandler("start", start))
     app.add_handler(MessageHandler(filters.Document.ALL, pdf_handler))
-    await app.run_polling()
+    app.run_polling()
 
 if __name__ == "__main__":
-    import asyncio
-    asyncio.run(main())
+    main()
